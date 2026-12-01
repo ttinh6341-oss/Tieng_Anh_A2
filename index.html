@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WESET 500 Vocab — Học Từ Vựng Tiếng Anh Tương Tác</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter (hỗ trợ tiếng Việt chuẩn đẹp) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              500: '#6366F1',
+              600: '#4F46E5',
+              700: '#4338CA'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 dark:bg-[#0B1120] dark:text-slate-100 antialiased selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300 transition-colors duration-200 ambient-bg min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div
+    id="sidebarOverlay"
+    class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm hidden lg:hidden transition-opacity"
+    aria-hidden="true"
+  ></div>
+
+  <div class="flex min-h-screen">
+    <!-- ====================================================================
+         LEFT SIDEBAR: 25 CHỦ ĐỀ, TÌM KIẾM NHANH & TIẾN ĐỘ TỔNG QUAN
+         ==================================================================== -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen flex flex-col bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-r border-slate-200/80 dark:border-slate-800/80 transition-transform duration-300 ease-out shadow-xl lg:shadow-none"
+    >
+      <!-- Brand Header -->
+      <div class="px-5 pt-5 pb-4 border-b border-slate-200/70 dark:border-slate-800/80">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-display font-extrabold text-lg shadow-md shadow-indigo-500/25">
+              W
+            </div>
+            <div>
+              <h1 class="font-display font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">
+                WESET Vocab
+              </h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                500 Từ Vựng • 25 Chủ Đề
+              </p>
+            </div>
+          </div>
+
+          <button
+            id="closeSidebarBtn"
+            class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            aria-label="Đóng danh sách chủ đề"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Overall Progress Card -->
+        <div class="mt-4 p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+          <div class="flex items-center justify-between text-xs font-semibold mb-2">
+            <span class="text-slate-600 dark:text-slate-300">Tiến độ toàn bộ</span>
+            <span id="globalProgressText" class="text-emerald-600 dark:text-emerald-400">0 / 0 từ</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <div
+              id="globalProgressBar"
+              class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-500"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span id="globalPercentText">0% hoàn thành</span>
+            <button
+              id="openResetModalBtn"
+              class="hover:text-rose-500 dark:hover:text-rose-400 transition underline-offset-2 hover:underline"
+              title="Đặt lại tiến độ học"
+            >
+              Đặt lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Topic Search -->
+        <div class="mt-3 relative">
+          <svg
+            class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="topicSearchInput"
+            type="text"
+            placeholder="Tìm chủ đề (VD: Du lịch, Công việc...)"
+            class="w-full pl-10 pr-8 py-2 text-sm rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 placeholder:text-slate-400 transition"
+          />
+          <button
+            id="clearTopicSearchBtn"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
+            aria-label="Xóa tìm kiếm chủ đề"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 25 Topics List -->
+      <nav
+        id="topicList"
+        class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-1"
+        aria-label="Danh sách 25 chủ đề từ vựng"
+      >
+        <!-- Rendered dynamically by app.js -->
+      </nav>
+    </aside>
+
+    <!-- ====================================================================
+         MAIN LEARNING WORKSPACE
+         ==================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Navigation & Audio / Study Controls -->
+      <header class="sticky top-0 z-30 bg-[#F8FAFC]/85 dark:bg-[#0B1120]/85 backdrop-blur-xl border-b border-slate-200/70 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          <!-- Left: Mobile menu button + Global Word Search -->
+          <div class="flex items-center gap-2.5 flex-1 min-w-[220px] max-w-md">
+            <button
+              id="openSidebarBtn"
+              class="lg:hidden p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 transition shadow-sm"
+              aria-label="Mở danh sách 25 chủ đề"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+
+            <div class="relative flex-1">
+              <svg
+                class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+              <input
+                id="globalWordSearch"
+                type="text"
+                placeholder="Tìm nhanh từ vựng (Anh hoặc Việt) trong cả 25 chủ đề..."
+                class="w-full pl-10 pr-9 py-2 text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 placeholder:text-slate-400 shadow-sm transition"
+              />
+              <button
+                id="clearWordSearchBtn"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
+                aria-label="Xóa tìm kiếm từ vựng"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Audio Controls (Accent + Speed) + Hide Meaning + Theme -->
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Accent Selector (US / UK) -->
+            <div
+              class="inline-flex items-center p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 shadow-sm"
+              role="group"
+              aria-label="Chọn giọng đọc"
+            >
+              <button
+                data-accent="en-US"
+                class="accent-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition flex items-center gap-1"
+                title="Giọng Anh - Mỹ (en-US)"
+              >
+                <span>🇺🇸</span><span>US</span>
+              </button>
+              <button
+                data-accent="en-GB"
+                class="accent-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition flex items-center gap-1"
+                title="Giọng Anh - Anh (en-GB)"
+              >
+                <span>🇬🇧</span><span>UK</span>
+              </button>
+            </div>
+
+            <!-- Speech Speed Toggle (1.0x / 0.7x) -->
+            <button
+              id="speedToggleBtn"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition shadow-sm flex items-center gap-1.5"
+              title="Chuyển đổi tốc độ đọc (1.0x Bình thường / 0.7x Chậm)"
+            >
+              <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+              </svg>
+              <span id="speedLabel">1.0x</span>
+            </button>
+
+            <!-- Hide / Show Vietnamese Meanings Toggle -->
+            <button
+              id="toggleMeaningBtn"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition shadow-sm flex items-center gap-1.5"
+              title="Ẩn/Hiện nghĩa tiếng Việt để tự kiểm tra trí nhớ"
+            >
+              <svg id="eyeIcon" class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span id="toggleMeaningLabel" class="hidden sm:inline">Ẩn nghĩa</span>
+            </button>
+
+            <!-- Dark / Light Mode Toggle -->
+            <button
+              id="themeToggleBtn"
+              class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 text-slate-600 dark:text-amber-300 hover:border-indigo-400 transition shadow-sm"
+              title="Chuyển chế độ Sáng / Tối"
+              aria-label="Chuyển chế độ Sáng / Tối"
+            >
+              <!-- Sun icon (shown in dark mode) -->
+              <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+              </svg>
+              <!-- Moon icon (shown in light mode) -->
+              <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+        <!-- Topic Hero Header & Mode Tabs -->
+        <section id="topicHero" class="mb-6">
+          <!-- Rendered dynamically by app.js -->
+        </section>
+
+        <!-- Dynamic Learning Area (Smart Cards / 3D Flashcards / Mini Quiz / Global Search Results) -->
+        <section id="learningArea" class="min-h-[420px]">
+          <!-- Rendered dynamically by app.js -->
+        </section>
+      </main>
+
+      <!-- Minimal Footer -->
+      <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 border-t border-slate-200/60 dark:border-slate-800/60 text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2">
+        <span>WESET 500 Vocab Interactive App • Phát âm chuẩn Web Speech API (không cần API Key)</span>
+        <span>Mẹo: Mở file <code class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 font-semibold">data.js</code> để dán thêm đủ 500 từ</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"
+    aria-live="polite"
+  ></div>
+
+  <!-- Reset Progress Confirmation Modal -->
+  <div
+    id="resetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resetModalTitle"
+  >
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl animate-fade-slide">
+      <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+      </div>
+      <h3 id="resetModalTitle" class="font-display font-bold text-lg text-slate-900 dark:text-white">
+        Đặt lại tiến độ học tập?
+      </h3>
+      <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+        Bạn có thể chọn đặt lại trạng thái "Đã thuộc" chỉ riêng chủ đề hiện tại hoặc toàn bộ 25 chủ đề.
+      </p>
+      <div class="mt-6 flex flex-col sm:flex-row justify-end gap-2.5">
+        <button
+          id="cancelResetBtn"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+        >
+          Hủy bỏ
+        </button>
+        <button
+          id="resetCurrentTopicBtn"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-500/15 hover:bg-amber-200 dark:hover:bg-amber-500/25 transition"
+        >
+          Chỉ chủ đề này
+        </button>
+        <button
+          id="resetAllProgressBtn"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm"
+        >
+          Xóa tất cả
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Vocabulary Dataset First, Then App Logic -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
